@@ -111,7 +111,7 @@ class extends Component {
                                 </a>
                             </td>
                             <td class="text-zinc-600 ltr:text-left">{{ $patient->phone ?? '—' }}</td>
-                            <td class="text-zinc-600">{{ $patient->age ?? '—' }}</td>
+                            <td class="text-zinc-600">{{ $patient->ageLabel() }}</td>
                             <td class="text-zinc-600">{{ $patient->genderLabel() }}</td>
                             <td>
                                 <span class="badge bg-indigo-50 text-indigo-700">{{ $patient->cases_count }}</span>

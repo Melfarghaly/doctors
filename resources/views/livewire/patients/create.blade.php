@@ -12,6 +12,7 @@ class extends Component {
     public string $full_name = '';
     public ?string $phone = null;
     public ?int $age = null;
+    public string $age_unit = 'years';
     public ?string $gender = null;
     public ?string $address = null;
     public ?string $national_id = null;
@@ -25,7 +26,8 @@ class extends Component {
         $data = $this->validate([
             'full_name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'age' => ['nullable', 'integer', 'min:0', 'max:150'],
+            'age' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'age_unit' => ['required', 'in:years,months,days'],
             'gender' => ['nullable', 'in:male,female'],
             'address' => ['nullable', 'string', 'max:255'],
             'national_id' => ['nullable', 'string', 'max:50'],
@@ -62,7 +64,14 @@ class extends Component {
             </div>
             <div>
                 <label class="block text-sm font-semibold text-zinc-700 mb-1.5">العمر</label>
-                <input type="number" wire:model="age" class="input-base" min="0" max="150" />
+                <div class="flex gap-2">
+                    <input type="number" wire:model="age" class="input-base flex-1" min="0" max="9999" placeholder="0" />
+                    <select wire:model="age_unit" class="input-base w-28">
+                        <option value="years">سنة</option>
+                        <option value="months">شهر</option>
+                        <option value="days">يوم</option>
+                    </select>
+                </div>
                 @error('age') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
             </div>
             <div>

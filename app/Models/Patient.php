@@ -18,6 +18,7 @@ class Patient extends Model
         'full_name',
         'phone',
         'age',
+        'age_unit',
         'gender',
         'address',
         'national_id',
@@ -35,6 +36,28 @@ class Patient extends Model
         return [
             'age' => 'integer',
         ];
+    }
+
+    public function ageLabel(): string
+    {
+        if ($this->age === null) {
+            return '—';
+        }
+
+        [$one, $two, $few, $many] = match ($this->age_unit ?? 'years') {
+            'months' => ['شهر', 'شهران', 'أشهر', 'شهراً'],
+            'days'   => ['يوم', 'يومان', 'أيام', 'يوماً'],
+            default  => ['سنة', 'سنتان', 'سنوات', 'سنة'],
+        };
+
+        $label = match (true) {
+            $this->age === 1 => $one,
+            $this->age === 2 => $two,
+            $this->age <= 10 => $few,
+            default          => $many,
+        };
+
+        return $this->age . ' ' . $label;
     }
 
     /** @return HasMany<MedicalCase, $this> */
