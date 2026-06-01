@@ -65,8 +65,8 @@ class extends Component {
             <div>
                 <label class="block text-sm font-semibold text-zinc-700 mb-1.5">العمر</label>
                 <div class="flex gap-2">
-                    <input type="number" wire:model="age" class="input-base flex-1" min="0" max="9999" placeholder="0" />
-                    <select wire:model="age_unit" class="input-base w-28">
+                    <input type="number" wire:model="age" class="input-base flex-1 min-w-0" min="0" max="9999" placeholder="0" />
+                    <select wire:model="age_unit" class="input-base w-28 shrink-0">
                         <option value="years">سنة</option>
                         <option value="months">شهر</option>
                         <option value="days">يوم</option>
