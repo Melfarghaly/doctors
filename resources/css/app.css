@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source "../views";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Cairo', 'Tajawal', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    /* Clinic brand palette */
+    --color-brand-50: #eef0ff;
+    --color-brand-100: #dde1ff;
+    --color-brand-200: #c0c6ff;
+    --color-brand-300: #99a1ff;
+    --color-brand-400: #7079ff;
+    --color-brand-500: #5b63f7;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+    --color-brand-800: #312e81;
+    --color-brand-900: #1e1b4b;
+
+    --color-sidebar: #1f2937;
+    --color-sidebar-hover: #111827;
+
+    --color-accent: var(--color-brand-600);
+    --color-accent-content: var(--color-brand-600);
+    --color-accent-foreground: #ffffff;
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-brand-500);
+        --color-accent-content: var(--color-brand-500);
+        --color-accent-foreground: #ffffff;
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    html {
+        font-family: var(--font-sans);
+    }
+
+    [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+}
+
+[data-flux-field] {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* ---------- Clinic UI utilities ---------- */
+.clinic-bg {
+    background-color: #f1f3f9;
+}
+
+.clinic-card {
+    @apply bg-white rounded-2xl shadow-sm border border-zinc-100;
+}
+
+.sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-300 hover:bg-zinc-800/70 transition-colors text-sm font-medium;
+}
+
+.sidebar-link.active {
+    @apply bg-indigo-600 text-white shadow-md;
+}
+
+.sidebar-link svg {
+    @apply size-5 shrink-0;
+}
+
+.badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+.clinic-table {
+    @apply w-full text-sm text-right text-zinc-700;
+}
+.clinic-table thead {
+    @apply bg-zinc-50 text-zinc-500 text-xs;
+}
+.clinic-table th {
+    @apply px-4 py-3 font-semibold text-right;
+}
+.clinic-table td {
+    @apply px-4 py-3 border-t border-zinc-100;
+}
+.clinic-table tbody tr:hover {
+    @apply bg-zinc-50;
+}
+
+.avatar-circle {
+    @apply inline-flex items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-white font-semibold;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+[x-cloak] { display: none !important; }
+
+.btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50;
+}
+.btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 px-4 py-2.5 text-sm font-semibold transition-colors;
+}
+.btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 text-sm font-semibold transition-colors;
+}
+.btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl hover:bg-zinc-100 text-zinc-600 px-3 py-2 text-sm font-medium transition-colors;
+}
+.input-base {
+    @apply w-full rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm text-zinc-700 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+}
